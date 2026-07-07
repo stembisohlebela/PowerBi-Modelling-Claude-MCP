@@ -1,0 +1,27 @@
+# === MCP Bundle Standard .mcpbignore ===
+
+# Source and build artefacts
+src/
+dist/
+tsconfig.json
+*.tsbuildinfo
+node_modules/
+
+# Development files
+.git/
+.gitignore
+.env*
+*.log
+*.mcpb
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Documentation (dev-only)
+README.md
+cursor-prompt-*.md
+
+# === Project-specific entries below ===

@@ -1,0 +1,20 @@
+# === MCP Bundle Standard .gitignore ===
+node_modules/
+dist/
+bundle-staging/
+*.mcpb
+.env*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# TypeScript
+*.tsbuildinfo
+
+# === Project-specific entries below ===

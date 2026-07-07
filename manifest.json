@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "powerbi-mcp",
+  "version": "1.0.0",
+  "description": "Browse and inspect local Power BI reports (.pbix, .pbip, .pbit) on disk",
+  "long_description": "Lists and reads metadata from Power BI files in a folder you choose — report pages, model tables (from .pbip/.pbit), and file structure. Works entirely offline with no Azure sign-in. Does not connect to Power BI Service or run DAX against live data in closed .pbix files.",
+  "author": {
+    "name": "Merchant Capital Automation",
+    "email": "automation@merchantcapital.co.za"
+  },
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "local_reports_folder": {
+      "type": "directory",
+      "title": "Local Power BI reports folder",
+      "description": "Folder containing your .pbix, .pbip, or .pbit files (can include subfolders)",
+      "required": true,
+      "multiple": false
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "bundle-staging/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bundle-staging/index.js"],
+      "env": {
+        "LOCAL_REPORTS_DIR": "${user_config.local_reports_folder}"
+      }
+    }
+  }
+}
